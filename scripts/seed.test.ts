@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { planSeedOperations, validateSeedData } from "./seedValidator.js";
 
 const firebaseAdminMock = vi.fn();
-vi.mock("../server/firebaseAdmin.js", () => {
+vi.mock("./legacyFirebase.js", () => {
   firebaseAdminMock();
   return { adminDb: {} };
 });

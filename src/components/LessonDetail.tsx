@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "../features";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BookOpen, ChevronRight, RefreshCw, Sparkles } from "lucide-react";
@@ -290,7 +291,7 @@ export const LessonDetail: React.FC<LessonDetailProps> = ({
         <p className="text-center text-xs font-bold text-brand-muted sm:text-left">
           Baca dengan fokus. Buka bantuan hanya ketika dibutuhkan.
         </p>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+        <div className={AI_ENABLED ? "grid grid-cols-2 gap-2 sm:flex sm:shrink-0" : "flex"}>
           <NeoButton
             type="button"
             variant="secondary"
@@ -306,7 +307,7 @@ export const LessonDetail: React.FC<LessonDetailProps> = ({
             <BookOpen className="size-4 shrink-0" aria-hidden="true" />
             <span>Daftar Materi</span>
           </NeoButton>
-          <NeoButton
+          {AI_ENABLED && <NeoButton
             type="button"
             variant="yellow"
             size="sm"
@@ -320,7 +321,7 @@ export const LessonDetail: React.FC<LessonDetailProps> = ({
           >
             <Sparkles className="size-4 shrink-0" aria-hidden="true" />
             <span>Tanya AI Tutor</span>
-          </NeoButton>
+          </NeoButton>}
         </div>
       </div>
 
@@ -352,7 +353,7 @@ export const LessonDetail: React.FC<LessonDetailProps> = ({
         onNavigate={onNavigate}
       />
 
-      <LessonAiPanel
+      {AI_ENABLED && <LessonAiPanel
         isOpen={isAiPanelOpen}
         onClose={closeAiPanel}
         lessonTitle={currentLesson.title}
@@ -362,7 +363,7 @@ export const LessonDetail: React.FC<LessonDetailProps> = ({
         isAiLoading={isAiLoading}
         onSubmit={handleAskAi}
         onOpenFullScreen={handleOpenFullScreenAi}
-      />
+      />}
 
       {showCelebration && createPortal(
         <div

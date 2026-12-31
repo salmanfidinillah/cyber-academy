@@ -1,6 +1,6 @@
 import { adminDb } from "../firebaseAdmin";
 import { UserProgress, XpTransaction } from "../../src/types";
-import { Timestamp } from "firebase-admin/firestore";
+import { Timestamp } from "../../edge/store";
 
 function toIso(val: any): string {
   if (!val) return "";

@@ -1,4 +1,5 @@
-import { FieldValue, Transaction, WriteBatch } from "firebase-admin/firestore";
+import type { Transaction, WriteBatch } from "firebase-admin/firestore";
+import { FieldValue } from "../../edge/store";
 import { adminDb } from "../firebaseAdmin";
 
 export interface AuditLogData {

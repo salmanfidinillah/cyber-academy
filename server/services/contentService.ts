@@ -1,4 +1,4 @@
-import { FieldValue, FieldPath } from "firebase-admin/firestore";
+import { FieldValue, FieldPath } from "../../edge/store";
 import { adminDb } from "../firebaseAdmin";
 import { writeAuditLogInTransaction } from "./auditService";
 import { normalizeSlug } from "../validation/contentSchemas";
@@ -867,7 +867,7 @@ export async function deleteLesson(adminUid: string, id: string) {
 }
 
 // -------------------------------------------------------------
-// PUBLIC CATALOG READ-ONLY (EXCLUSIVELY CLOUD FIRESTORE)
+// PUBLIC CATALOG READ-ONLY (SUPABASE)
 // -------------------------------------------------------------
 
 export async function getCatalogLearningPaths() {

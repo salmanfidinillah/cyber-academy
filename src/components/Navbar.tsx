@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 size="sm"
                 onClick={() => onNavigate("/register")}
               >
-                Mulai Belajar dengan Google
+                Mulai Belajar Gratis
               </NeoButton>
             </>
           )}
@@ -227,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }}
                     className="w-full justify-center"
                   >
-                    Mulai Belajar dengan Google
+                    Mulai Belajar Gratis
                   </NeoButton>
                 </>
               )}

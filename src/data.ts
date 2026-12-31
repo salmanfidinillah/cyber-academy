@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "./features";
 import { Feature, LearningPath, FaqItem, ProblemSolution, Step, Course, Lesson } from "./types";
 import { intermediateCourses, intermediateLessons } from "./intermediate_data";
 import { advancedCourses, advancedLessons } from "./advanced_data";
@@ -36,13 +37,23 @@ export const features: Feature[] = [
     bgColor: "bg-pastel-peach"
   },
   {
+    id: "sertifikat",
+    title: "Sertifikat Belajar",
+    description: "Selesaikan jalur belajar dan unduh sertifikat digital dengan kode verifikasi unik.",
+    iconName: "award",
+    bgColor: "bg-pastel-mint"
+  }
+];
+// Tutor is optional. Keep the certificate card when it is off.
+if (AI_ENABLED) {
+  features[2] = {
     id: "ai-tutor",
     title: "AI Tutor Personal",
     description: "Bertanya kapan saja kepada asisten cerdas yang dipandu khusus untuk menjelaskan konsep keamanan siber secara defensif dan ramah.",
     iconName: "bot",
     bgColor: "bg-pastel-mint"
-  }
-];
+  };
+}
 
 export const problemsAndSolutions: ProblemSolution[] = [
   {
@@ -533,8 +544,8 @@ export const faqs: FaqItem[] = [
     answer: "Ya! Seluruh materi dasar dan simulasi di platform ini 100% gratis untuk diakses oleh siapa saja demi mewujudkan Indonesia Makin Cakap Digital."
   },
   {
-    question: "Bagaimana AI Tutor membantu saya belajar?",
-    answer: "AI Tutor berbasis Vertex AI terintegrasi dengan modul pembelajaran. Pengguna dapat bertanya mengenai materi yang sedang dipelajari dan memperoleh penjelasan keamanan siber yang defensif serta ramah pemula."
+    question: "Apakah AI Tutor tersedia?",
+    answer: AI_ENABLED ? "Gunakan AI Tutor untuk bertanya tentang materi yang sedang kamu pelajari." : "AI Tutor dan AI Insight sedang dinonaktifkan. Materi, kuis, simulasi, dan sertifikat tetap tersedia."
   },
   {
     question: "Apa itu Simulasi Phishing interaktif?",

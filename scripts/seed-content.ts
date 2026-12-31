@@ -98,7 +98,7 @@ export async function main(overrideArgs?: string[]) {
   // Pastikan Firebase Admin mengarah ke project yang dipilih sebelum module diinisialisasi.
   process.env.FIREBASE_PROJECT_ID = projectId;
 
-  const { adminDb } = await import("../server/firebaseAdmin.js");
+  const { adminDb } = await import("./legacyFirebase.js");
   const { FieldValue } = await import("firebase-admin/firestore");
 
   // Preflight hanya membaca lima koleksi katalog. Tidak ada koleksi pengguna yang disentuh.

@@ -1,4 +1,4 @@
-import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { FieldValue, Timestamp } from "../../edge/store";
 import { adminDb } from "../firebaseAdmin";
 import { ApiError } from "./contentService";
 import { calculateLevel, calculateNewStreak, getAsiaJakartaDateString } from "./learningStateService";

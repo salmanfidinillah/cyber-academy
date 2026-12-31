@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "../features";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -152,7 +153,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               variants={heroItem}
               transition={{ duration: 0.48 }}
             >
-              Ubah materi siber yang rumit menjadi petualangan interaktif. Hadapi kuis seru, kuasai simulasi phishing, dan dipandu asisten AI personal tanpa takut bosan. 100% gratis dan ramah pemula!
+              Pelajari cara melindungi akun dan mengenali penipuan lewat materi singkat, kuis, dan simulasi phishing. Gratis dan ramah pemula!
             </motion.p>
 
             <motion.div
@@ -161,7 +162,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
               transition={{ duration: 0.48 }}
             >
               <NeoButton variant="mint" size="lg" onClick={() => onNavigate("/register")} className="landing-primary-cta w-full sm:w-auto">
-                Mulai Belajar dengan Google
+                Mulai Belajar Gratis
                 <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
               </NeoButton>
               <button type="button" onClick={scrollToPaths} className="landing-secondary-cta group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 font-heading text-sm font-bold text-brand-text sm:text-base">
@@ -172,7 +173,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
             <motion.ul className="mt-7 flex flex-wrap justify-center gap-2.5 text-xs font-bold lg:justify-start" variants={heroItem} transition={{ duration: 0.48 }} aria-label="Keunggulan utama">
               <li className="landing-proof-chip bg-white"><CheckCircle className="size-4 text-emerald-700" aria-hidden="true" />Ramah pemula</li>
-              <li className="landing-proof-chip bg-pastel-blue"><Bot className="size-4" aria-hidden="true" />Didukung AI</li>
+              <li className="landing-proof-chip bg-pastel-blue"><Award className="size-4" aria-hidden="true" />Sertifikat digital</li>
               <li className="landing-proof-chip bg-pastel-yellow"><Shield className="size-4" aria-hidden="true" />Praktik aman</li>
             </motion.ul>
           </motion.div>
@@ -206,8 +207,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature, index) => {
-              const Icon = feature.id === "simulasi-ancaman" ? Shield : feature.id === "ai-tutor" ? Bot : BookOpen;
-              const route = feature.id === "ai-tutor" ? "/ai-tutor" : feature.id === "simulasi-ancaman" ? "/simulations" : "/learn/paths";
+              const Icon = feature.id === "simulasi-ancaman" ? Shield : feature.id === "ai-tutor" ? Bot : feature.id === "sertifikat" ? Award : BookOpen;
+              const route = feature.id === "sertifikat" ? "/certificates" : feature.id === "ai-tutor" ? "/ai-tutor" : feature.id === "simulasi-ancaman" ? "/simulations" : "/learn/paths";
               const backgrounds = ["bg-pastel-blue", "bg-pastel-yellow", "bg-pastel-mint"];
 
               return (
@@ -305,7 +306,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <section className="landing-section landing-ai-band border-y-4 border-brand-border px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="ai-title">
+      {AI_ENABLED && <section className="landing-section landing-ai-band border-y-4 border-brand-border px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="ai-title">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="order-2 lg:order-1 lg:col-span-7">
             <div className="landing-chat-window mx-auto w-full max-w-[590px] rounded-[22px] border-[3px] border-brand-border bg-white p-4 shadow-[7px_7px_0_#111111] sm:p-5">
@@ -342,7 +343,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             </div>
           </Reveal>
         </div>
-      </section>
+      </section>}
 
       <section id="paths-sec" className="landing-section scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="paths-title">
         <div className="mx-auto max-w-7xl">
@@ -420,8 +421,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             <div className="absolute -bottom-12 -left-10 -z-10 size-36 rounded-full border-[3px] border-brand-border bg-pastel-yellow" aria-hidden="true" />
             <span className="landing-eyebrow bg-white"><Sparkles className="size-4" aria-hidden="true" />Mulai petualanganmu</span>
             <h2 id="final-cta-title" className="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Siap Lindungi Identitas dan Data Pribadimu?</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm font-bold leading-relaxed sm:text-base">Mulai perjalanan belajarmu bersama Cyber Academy AI dan tingkatkan kewaspadaan digital melalui materi, kuis, simulasi, serta pendamping belajar berbasis AI.</p>
-            <div className="mt-7 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center"><NeoButton variant="secondary" size="lg" onClick={() => onNavigate("/register")} className="w-full sm:w-auto">Mulai Belajar dengan Google</NeoButton><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" })} className="landing-secondary-cta min-h-12 rounded-xl px-4 font-heading text-sm font-bold sm:text-base">Kembali ke Atas ↑</button></div>
+            <p className="mx-auto mt-4 max-w-2xl text-sm font-bold leading-relaxed sm:text-base">Mulai perjalanan belajarmu bersama Cyber Academy AI dan tingkatkan kewaspadaan digital melalui materi, kuis, dan simulasi.</p>
+            <div className="mt-7 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center"><NeoButton variant="secondary" size="lg" onClick={() => onNavigate("/register")} className="w-full sm:w-auto">Mulai Belajar Gratis</NeoButton><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" })} className="landing-secondary-cta min-h-12 rounded-xl px-4 font-heading text-sm font-bold sm:text-base">Kembali ke Atas ↑</button></div>
           </div>
         </Reveal>
       </section>

@@ -104,7 +104,7 @@ export function BadgeList({ currentUser, onNavigate }: BadgeListProps) {
   };
 
   const handleShare = (badge: Badge) => {
-    const shareText = `Saya berhasil meraih lencana "${badge.title}" di Cyber Academy AI! Pelajari keamanan siber defensif bersama AI Tutor secara gratis!`;
+    const shareText = `Saya berhasil meraih lencana "${badge.title}" di Cyber Academy AI! Pelajari keamanan siber defensif secara gratis!`;
     navigator.clipboard.writeText(shareText);
     setCopiedIndex(true);
     setTimeout(() => setCopiedIndex(false), 2000);

@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "../features";
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import {
   Award,
@@ -453,7 +454,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ currentUser: propUser, onN
       </section>
 
       <section
-        className="grid min-w-0 gap-6 animate-[fadeIn_500ms_140ms_cubic-bezier(0.16,1,0.3,1)_both] motion-reduce:animate-none lg:grid-cols-[minmax(0,1.45fr)_minmax(17rem,0.55fr)]"
+        className={AI_ENABLED ? "grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(17rem,0.55fr)]" : "min-w-0"}
         aria-labelledby="dashboard-learning-title"
       >
         <div className="min-w-0 space-y-4">
@@ -574,7 +575,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ currentUser: propUser, onN
           )}
         </div>
 
-        <aside className="min-w-0 space-y-4" aria-label="Bantuan belajar">
+        {AI_ENABLED && <aside className="min-w-0 space-y-4" aria-label="Bantuan belajar">
           <NeoCard
             bgColor="bg-pastel-lavender"
             className="space-y-4 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none"
@@ -622,7 +623,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ currentUser: propUser, onN
               Buka AI Tutor
             </NeoButton>
           </NeoCard>
-        </aside>
+        </aside>}
       </section>
 
       <section

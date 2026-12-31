@@ -54,7 +54,7 @@ export async function runBadgeSeed(
 
 export async function main(args = process.argv.slice(2)) {
   const confirm = args.includes("--confirm");
-  const { adminDb } = await import("../server/firebaseAdmin");
+  const { adminDb } = await import("./legacyFirebase");
   return runBadgeSeed(adminDb, confirm);
 }
 

@@ -1,4 +1,4 @@
-import { adminAuth, adminDb } from "../server/firebaseAdmin";
+import { adminAuth, adminDb } from "./legacyFirebase";
 import { FieldValue } from "firebase-admin/firestore";
 
 async function main() {

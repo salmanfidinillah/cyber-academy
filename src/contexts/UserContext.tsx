@@ -80,6 +80,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
             localStorage.setItem("disabled_alert", "true");
             return null;
           }
+          setIsAdmin(profile.role === "admin");
           setCurrentUser(profile);
           setAuthError(null);
           return profile;
@@ -122,20 +123,20 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    let unsubscribeFirestore: (() => void) | null = null;
+    let unsubscribeProfile: (() => void) | null = null;
 
     const unsubscribeAuth = subscribeToAuthState(async (firebaseUser) => {
       setLoading(true);
-      if (unsubscribeFirestore) {
-        unsubscribeFirestore();
-        unsubscribeFirestore = null;
+      if (unsubscribeProfile) {
+        unsubscribeProfile();
+        unsubscribeProfile = null;
       }
 
       if (firebaseUser) {
         setAuthUser(firebaseUser);
         await checkAdminClaim(firebaseUser);
         // Subscribe directly to real-time profile changes (No double profile creation here)
-        unsubscribeFirestore = subscribeToUserProfile(
+        unsubscribeProfile = subscribeToUserProfile(
           firebaseUser.uid,
           (profileData) => {
             if (profileData) {
@@ -151,12 +152,13 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
                 });
                 return;
               }
+              setIsAdmin(profileData.role === "admin");
               setCurrentUser(profileData);
               setAuthError(null);
               setLoading(false);
             } else if (isEmailRegistrationProfilePending(firebaseUser.uid)) {
               // Auth state changes before the registration flow finishes creating
-              // the Firestore profile. Keep guards in loading state until the
+              // the server profile. Keep guards in loading state until the
               // profile listener receives the newly-created document.
               setCurrentUser(null);
               setAuthError(null);
@@ -169,7 +171,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
             }
           },
           (error) => {
-            console.error("Firestore subscription error:", error);
+            console.error("server subscription error:", error);
             setCurrentUser(null);
             setAuthError("Gagal menyinkronkan data profil dari server.");
             setLoading(false);
@@ -186,8 +188,8 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       unsubscribeAuth();
-      if (unsubscribeFirestore) {
-        unsubscribeFirestore();
+      if (unsubscribeProfile) {
+        unsubscribeProfile();
       }
     };
   }, []);

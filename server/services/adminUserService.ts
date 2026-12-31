@@ -1,4 +1,4 @@
-import { FieldValue } from "firebase-admin/firestore";
+import { FieldValue } from "../../edge/store";
 import { adminAuth, adminDb } from "../firebaseAdmin";
 import { ApiError } from "./contentService";
 import { logAdminAction } from "./auditService";

@@ -24,7 +24,7 @@ export const PlaceholderPage: React.FC<PlaceholderProps> = ({ pageName, onNaviga
 
           <NeoCard bgColor="bg-brand-surface" shadowSize="md" className="space-y-6">
             <h1 className="text-3xl font-heading font-bold">Kebijakan Privasi</h1>
-            <p className="text-xs font-mono font-bold text-brand-muted">Pembaruan Terakhir: 19 Juli 2026</p>
+            <p className="text-xs font-mono font-bold text-brand-muted">Pembaruan Terakhir: 31 Desember 2026</p>
 
             <div className="space-y-4 text-sm leading-relaxed">
               <p>
@@ -33,12 +33,12 @@ export const PlaceholderPage: React.FC<PlaceholderProps> = ({ pageName, onNaviga
 
               <h2 className="text-xl font-heading font-bold mt-4">1. Informasi yang Kami Kumpulkan</h2>
               <p>
-                Untuk keperluan progres belajar, kuis, dan simulasi, kami menyimpan nama tampilan, email, data skor XP, pencapaian badge, serta riwayat interaksi AI Tutor Anda di dalam sistem database cloud Firebase kami yang aman.
+                Untuk keperluan progres belajar, kuis, dan simulasi, kami menyimpan nama tampilan, email, data skor XP, pencapaian badge, serta riwayat interaksi AI Tutor Anda di Supabase. Situs dan API berjalan di Cloudflare. Firebase Authentication mengelola proses masuk. Salinan data lama masih tersimpan di Firestore.
               </p>
 
-              <h2 className="text-xl font-heading font-bold mt-4">2. Integrasi Kecerdasan Buatan (Vertex AI)</h2>
+              <h2 className="text-xl font-heading font-bold mt-4">2. Status fitur AI</h2>
               <p>
-                Setiap pertanyaan yang dikirimkan melalui AI Tutor diproses oleh backend Express sebelum diteruskan ke Vertex AI. Backend menerapkan validasi, pembatasan input, dan penyaringan data sensitif sebelum permintaan diproses oleh layanan AI.
+                AI Tutor dan AI Insight sedang dinonaktifkan. Aplikasi tidak mengirim pertanyaan atau data belajar baru ke layanan AI.
               </p>
 
               <h2 className="text-xl font-heading font-bold mt-4">3. Pengelolaan Data Belajar</h2>
@@ -59,7 +59,7 @@ export const PlaceholderPage: React.FC<PlaceholderProps> = ({ pageName, onNaviga
 
           <NeoCard bgColor="bg-brand-surface" shadowSize="md" className="space-y-6">
             <h1 className="text-3xl font-heading font-bold">Syarat & Ketentuan</h1>
-            <p className="text-xs font-mono font-bold text-brand-muted">Pembaruan Terakhir: 19 Juli 2026</p>
+            <p className="text-xs font-mono font-bold text-brand-muted">Pembaruan Terakhir: 31 Desember 2026</p>
 
             <div className="space-y-4 text-sm leading-relaxed">
               <p>
@@ -73,7 +73,7 @@ export const PlaceholderPage: React.FC<PlaceholderProps> = ({ pageName, onNaviga
 
               <h2 className="text-xl font-heading font-bold mt-4">2. Pembatasan Penggunaan AI</h2>
               <p>
-                Layanan AI Tutor kami disediakan sebagai asisten belajar pribadi. Pengguna dilarang memaksa AI (melalui jailbreak prompt) untuk membagikan kode eksploit, malware, atau membocorkan data sensitif pihak ketiga.
+                Jika diaktifkan, layanan AI Tutor kami disediakan sebagai asisten belajar pribadi. Pengguna dilarang memaksa AI (melalui jailbreak prompt) untuk membagikan kode eksploit, malware, atau membocorkan data sensitif pihak ketiga.
               </p>
 
               <h2 className="text-xl font-heading font-bold mt-4">3. Validitas Sertifikat</h2>
