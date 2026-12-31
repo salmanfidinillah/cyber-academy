@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "../../features";
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -37,7 +38,7 @@ const navItems = [
   { label: "Dashboard", route: "/dashboard", icon: LayoutDashboard },
   { label: "Jalur Belajar", route: "/learn/paths", icon: BookOpen },
   { label: "Simulasi", route: "/simulations", icon: ShieldAlert },
-  { label: "AI Tutor", route: "/ai-tutor", icon: Bot },
+  ...(AI_ENABLED ? [{ label: "AI Tutor", route: "/ai-tutor", icon: Bot }] : []),
   { label: "Progress", route: "/progress", icon: ChartNoAxesColumnIncreasing },
   { label: "Badge", route: "/badges", icon: Medal },
   { label: "Sertifikat", route: "/certificates", icon: Award },

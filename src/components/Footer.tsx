@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "../features";
 import React from "react";
 
 interface FooterProps {
@@ -85,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLandingPage = fals
                 Simulasi
               </a>
             </li>
-            <li>
+            {AI_ENABLED && <li>
               <a
                 href="/ai-tutor"
                 onClick={(event) => navigateToRoute(event, "/ai-tutor")}
@@ -93,7 +94,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, isLandingPage = fals
               >
                 AI Tutor
               </a>
-            </li>
+            </li>}
             <li>
               <a
                 href="/#faq-sec"

@@ -45,5 +45,6 @@ export async function authenticatedFetch(
     }
   }
 
+  if (response.ok && options.method === "POST" && /lesson|quiz|simulation|reset/.test(url)) window.dispatchEvent(new Event("learning-updated"));
   return response;
 }

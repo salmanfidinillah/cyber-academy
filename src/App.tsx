@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "./features";
 import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useNavigate, useParams, useLocation } from "react-router-dom";
 import { Login } from "./components/Login";
@@ -200,12 +201,14 @@ export default function App() {
 
   const ProgressInsightRoute = () => {
     const { currentUser } = useUser();
+    if (!AI_ENABLED) return <Navigate to="/progress" replace />;
     return <LearningInsightPage currentUser={currentUser!} onNavigate={handleNavigate} />;
   };
 
   const AiTutorRoute = () => {
     const { currentUser } = useUser();
     const { conversationId } = useParams();
+    if (!AI_ENABLED) return <Navigate to="/dashboard" replace />;
     return <AiTutor currentUser={currentUser!} onNavigate={handleNavigate} selectedConversationId={conversationId} />;
   };
 

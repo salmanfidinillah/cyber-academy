@@ -75,7 +75,7 @@ export async function runBadgeMigration(
 
 export async function main(args = process.argv.slice(2)) {
   const confirm = args.includes("--confirm");
-  const { adminDb } = await import("../server/firebaseAdmin");
+  const { adminDb } = await import("./legacyFirebase");
   return runBadgeMigration(adminDb, confirm);
 }
 

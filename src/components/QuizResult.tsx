@@ -1,3 +1,4 @@
+import { AI_ENABLED } from "../features";
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ChevronRight, AlertTriangle, History, RefreshCw } from "lucide-react";
 import { NeoCard } from "./NeoCard";
@@ -181,9 +182,9 @@ export const QuizResult: React.FC<QuizResultProps> = ({
               <NeoButton variant="secondary" onClick={() => onNavigate(`/learn/courses/${courseSlug}`)} className="text-xs font-bold">
                 Kembali ke Materi
               </NeoButton>
-              <NeoButton variant="mint" onClick={handleStartRemedialAi} className="text-xs font-bold flex items-center justify-center">
+              {AI_ENABLED && <NeoButton variant="mint" onClick={handleStartRemedialAi} className="text-xs font-bold flex items-center justify-center">
                 <span>💬 Tanya AI Tutor</span>
-              </NeoButton>
+              </NeoButton>}
               <NeoButton variant="primary" onClick={() => onNavigate(`/learn/courses/${courseSlug}/quiz`)} className="text-xs font-bold flex items-center justify-center space-x-1">
                 <RefreshCw className="w-4 h-4 mr-1" />
                 <span>Ulangi Kuis Sekarang</span>
@@ -230,13 +231,13 @@ export const QuizResult: React.FC<QuizResultProps> = ({
                 <span>Pelajari rekomendasi di atas sebelum mencoba kembali</span>
               </div>
               <div className="grid w-full grid-cols-1 gap-2 min-[390px]:grid-cols-2 sm:flex sm:w-auto">
-                <NeoButton
+                {AI_ENABLED && <NeoButton
                   variant="mint"
                   onClick={handleStartRemedialAi}
                   className="w-full sm:w-auto text-xs font-bold py-2 px-4"
                 >
                   💬 Tanya AI Tutor
-                </NeoButton>
+                </NeoButton>}
                 <NeoButton
                   variant="primary"
                   onClick={() => onNavigate(`/learn/courses/${courseSlug}/quiz`)}

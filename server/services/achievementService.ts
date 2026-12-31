@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { FieldValue, Timestamp } from "firebase-admin/firestore";
+import { FieldValue, Timestamp } from "../../edge/store";
 import { adminAuth, adminDb } from "../firebaseAdmin";
 import { SERVER_SIMULATIONS } from "../simulationDefinitions";
 import { ApiError } from "./contentService";

@@ -1,14 +1,12 @@
 import { FirebaseApp, initializeApp, getApps, getApp } from "firebase/app";
 import { Auth, getAuth, setPersistence, browserLocalPersistence } from "firebase/auth";
-import { Firestore, getFirestore } from "firebase/firestore";
-import { FirebaseStorage, getStorage } from "firebase/storage";
 import appletConfig from "../../firebase-applet-config.json";
 
 const metaEnv = (import.meta as any).env || {};
 
 const firebaseConfig = {
   apiKey: metaEnv.VITE_FIREBASE_API_KEY || appletConfig.apiKey,
-  authDomain: metaEnv.VITE_FIREBASE_AUTH_DOMAIN || appletConfig.authDomain,
+  authDomain: metaEnv.VITE_FIREBASE_AUTH_DOMAIN || (globalThis.location?.hostname === "siberaga.web.id" ? location.hostname : appletConfig.projectId + ".firebaseapp.com"),
   projectId: metaEnv.VITE_FIREBASE_PROJECT_ID || appletConfig.projectId,
   storageBucket: metaEnv.VITE_FIREBASE_STORAGE_BUCKET || appletConfig.storageBucket,
   messagingSenderId: metaEnv.VITE_FIREBASE_MESSAGING_SENDER_ID || appletConfig.messagingSenderId,
@@ -16,7 +14,6 @@ const firebaseConfig = {
   measurementId: metaEnv.VITE_FIREBASE_MEASUREMENT_ID || appletConfig.measurementId,
 };
 
-const firestoreDatabaseId = metaEnv.VITE_FIREBASE_FIRESTORE_DATABASE_ID || appletConfig.firestoreDatabaseId || "(default)";
 
 export const isFirebaseConfigured = !!(
   firebaseConfig.apiKey &&
@@ -32,8 +29,6 @@ if (!isFirebaseConfigured) {
 
 let firebaseApp: FirebaseApp | undefined;
 let auth: Auth;
-let db: Firestore;
-let storage: FirebaseStorage;
 
 const throwMissingConfig = (serviceName: string) => {
   throw new Error(`Firebase tidak dapat dijalankan karena konfigurasi ${serviceName} tidak lengkap. Silakan periksa file .env Anda.`);
@@ -42,23 +37,11 @@ const throwMissingConfig = (serviceName: string) => {
 if (isFirebaseConfigured) {
   firebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
   auth = getAuth(firebaseApp);
-  db = getFirestore(firebaseApp, firestoreDatabaseId);
-  storage = getStorage(firebaseApp);
 } else {
   // Use typed Proxy objects that throw explicit and readable configuration errors when any method/property is accessed
   auth = new Proxy({} as Auth, {
     get() {
       throwMissingConfig("Auth");
-    }
-  });
-  db = new Proxy({} as Firestore, {
-    get() {
-      throwMissingConfig("Firestore");
-    }
-  });
-  storage = new Proxy({} as FirebaseStorage, {
-    get() {
-      throwMissingConfig("Storage");
     }
   });
 }
@@ -70,5 +53,5 @@ export const initPersistencePromise = isFirebaseConfigured && auth
     })
   : Promise.resolve();
 
-export { firebaseApp, auth, db, storage };
+export { firebaseApp, auth };
 

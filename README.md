@@ -1,33 +1,14 @@
 # Cyber Academy AI
 
-Cyber Academy AI adalah platform belajar keamanan siber berbasis web. Project ini menggabungkan materi bertahap, kuis, simulasi aman, pendamping belajar berbasis AI, dan pencatatan progress agar topik cybersecurity lebih mudah dipelajari dari dasar sampai lanjutan.
+Cyber Academy AI adalah platform belajar keamanan siber berbasis web. Project ini menggabungkan materi bertahap, kuis, simulasi aman, dan pencatatan progres agar topik cybersecurity lebih mudah dipelajari dari dasar sampai lanjutan.
 
 Project ini dikembangkan untuk Lomba FTI Festival 2026 kategori Web Development.
 
 ## Demo
 
-Website production: [https://siberaga.web.id](https://siberaga.web.id)
+[Buka Siberaga di Cloudflare](https://siberaga.salmansegaf52.workers.dev/)
 
-### Akun Demo Juri
-pengguna baru
-| | |
-| --- | --- |
-| Email | `juri@siberaga.web.id` |
-| Password | `Demojuri321` |
-
-
-pengguna tamat
-
-
-| | |
-| --- | --- |
-| Email | `support@siberaga.web.id` |
-| Password | `Demojuri321` |
-
-
-Akun ini disediakan untuk mencoba alur pengguna biasa. Akun tersebut tidak dinyatakan sebagai akun admin.
-
-Perlu diketahui bahwa pendaftaran pengguna baru memerlukan verifikasi email. Jika email verifikasi belum muncul di kotak masuk, silakan periksa folder Spam
+Gunakan email dan kata sandi Firebase. Tombol Google muncul setelah hostname Workers terdaftar di Firebase Authentication. AI Tutor dan AI Insight sedang dinonaktifkan. Gambar dan dokumen lomba memperlihatkan versi sebelumnya.
 
 ## Tampilan Aplikasi
 
@@ -57,7 +38,7 @@ Perlu diketahui bahwa pendaftaran pengguna baru memerlukan verifikasi email. Jik
 
 ## Tentang Project
 
-Materi keamanan siber sering terasa teknis bagi pemula, sementara ancaman seperti phishing, penipuan pesan, pencurian akun, dan penyalahgunaan data dekat dengan aktivitas sehari-hari. Cyber Academy AI dibuat sebagai tempat belajar yang menggabungkan penjelasan, latihan pengambilan keputusan, evaluasi, dan pendamping AI dalam satu alur.
+Materi keamanan siber sering terasa teknis bagi pemula, sementara ancaman seperti phishing, penipuan pesan, pencurian akun, dan penyalahgunaan data dekat dengan aktivitas sehari-hari. Cyber Academy AI dibuat sebagai tempat belajar yang menggabungkan penjelasan, latihan pengambilan keputusan, dan evaluasi dalam satu alur.
 
 Pengguna dapat memilih jalur belajar, menyelesaikan lesson dan kuis, mencoba simulasi fiktif yang aman, lalu melihat perkembangan XP, level, streak, badge, dan sertifikatnya.
 
@@ -67,7 +48,7 @@ Pengguna dapat memilih jalur belajar, menyelesaikan lesson dan kuis, mencoba sim
 - Tiga learning path: Beginner, Intermediate, dan Advanced.
 - Course, lesson, dan kuis bertahap dengan aturan akses serta progress yang diproses backend.
 - Empat simulasi defensif: email phishing, WhatsApp scam, vishing, dan analisis malware dalam sandbox fiktif.
-- AI Tutor dengan riwayat percakapan dan AI Learning Insight untuk membantu proses belajar.
+- Riwayat AI lama tetap tersimpan selama fitur AI nonaktif.
 - Progress, XP, level, streak, dan transaksi reward yang dijaga server agar tidak ditentukan oleh browser.
 - Empat badge milestone dan sertifikat learning path yang dapat diverifikasi melalui halaman publik.
 - Halaman profil, pengaturan akun, avatar, dan keamanan akun.
@@ -91,27 +72,13 @@ Pembagian course per jalur:
 - Intermediate: 10 course
 - Advanced: 11 course
 
-## Teknologi
+## Arsitektur Cloudflare
 
-- React 19, TypeScript, React Router, Vite, dan Tailwind CSS untuk frontend.
-- Node.js dan Express untuk server, API, serta penyajian hasil build frontend.
-- Firebase Authentication untuk autentikasi pengguna.
-- Cloud Firestore untuk profil, katalog, progress, kuis, simulasi, badge, sertifikat, riwayat AI, dan audit admin.
-- Firebase Storage untuk avatar pengguna.
-- Vertex AI melalui `@google/genai` untuk AI Tutor dan AI Learning Insight.
-- Zod untuk validasi data dan output terstruktur.
-- Vitest, Testing Library, Supertest, dan jsdom untuk pengujian.
-- Cloud Run sebagai target runtime production yang didukung oleh konfigurasi server.
-
-## Arsitektur Singkat
-
-Pengguna membuka `siberaga.web.id`. Aplikasi React dan endpoint Express berjalan dalam satu build: Express melayani file frontend serta route `/api`. Firebase menangani Authentication, Firestore, dan Storage, sedangkan request AI diproses backend sebelum diteruskan ke Vertex AI.
-
-Repository ini mendukung runtime Cloud Run melalui `PORT`, bind `0.0.0.0`, dan Application Default Credentials. File `firebase.json` hanya memuat Firestore rules, indexes, dan Storage rules; konfigurasi pemetaan custom domain atau Firebase Hosting tidak tersimpan di repository ini.
-
-![Arsitektur Cyber Academy AI](docs/diagrams/system-architecture.png)
-
-Penjelasan lebih lengkap tersedia pada [System Architecture](docs/system-architecture.md).
+- Vite membangun aplikasi React di `dist/`. Cloudflare Workers Static Assets melayani halaman dan aset.
+- `edge/worker.ts` menjalankan Express dari `app.ts` untuk `/api/*`. `server.ts` menyediakan server Node lokal.
+- Firebase Authentication mempertahankan UID pengguna. API memeriksa tanda tangan, masa berlaku dan status sesi, lalu memeriksa akses aplikasi di profil Supabase. Perubahan akses dari panel admin berlaku di Siberaga. Identitas Firebase dikelola terpisah.
+- `edge/store.ts` mengirim operasi baca dan tulis ke Edge Function `siberaga-store`. PostgreSQL menyimpan dokumen JSONB dan memeriksa revisi koleksi saat transaksi. Akses RPC dibatasi untuk service role. Avatar baru disimpan di bucket privat dan dapat ditampilkan lewat URL berkas yang dibagikan.
+- `src/features.ts` menonaktifkan AI di antarmuka dan server. Permintaan ke endpoint AI menghasilkan `AI_DISABLED` tanpa memanggil penyedia model.
 
 ## User Flow
 
@@ -121,122 +88,38 @@ Alur utama pengguna dimulai dari registrasi atau login, verifikasi email, onboar
 
 Detail alur tersedia pada [User Flow](docs/user-flow.md).
 
-## Struktur Repository
+## Pengembangan dan deployment
 
-```text
-.
-├── docs/                 # Dokumentasi, diagram, screenshot, dan wireframe
-├── scripts/              # Validator, export, seed, badge, dan utilitas admin
-├── server/               # Route, middleware, service, validasi, dan test backend
-├── src/                  # Frontend React, data katalog, service, dan test
-├── server.ts             # Entry point Express dan penyajian build production
-├── firebase.json         # Firestore dan Storage configuration
-├── firestore.rules       # Aturan akses Firestore
-├── storage.rules         # Aturan akses Firebase Storage
-├── package.json          # Dependency dan script project
-└── vite.config.ts        # Konfigurasi build frontend
-```
+Gunakan Node.js 22 atau lebih baru. Salin `.env.example` ke `.env` dan isi konfigurasi server untuk lingkungan pengembangan. Gunakan proyek terpisah untuk pengujian tulis.
 
-## Dokumentasi
-
-- [Project Concept](docs/project-concept.md)
-- [Product Requirements Document](docs/prd.md)
-- [Sitemap](docs/sitemap.md)
-- [User Flow](docs/user-flow.md)
-- [Use Case](docs/use-case.md)
-- [Entity Relationship Diagram](docs/erd.md)
-- [System Architecture](docs/system-architecture.md)
-- [API Documentation](docs/api-documentation.md)
-- [Design System](docs/design-system.md)
-- [Wireframe](docs/wireframes/wireframe.md)
-- [Badge Documentation](docs/badges.md)
-- [Catalog Sync](docs/catalog-sync.md)
-- [Vertex AI](docs/vertex-ai.md)
-
-## Menjalankan Project
-
-Prasyarat utama adalah Node.js dan npm. Install dependency dari lockfile lalu jalankan mode development:
-
-```bash
+```sh
 npm ci
 npm run dev
 ```
 
-Server development berjalan pada port `3000` secara default dan dapat diubah melalui `PORT`.
+Untuk menjalankan hasil build dengan Node, gunakan `npm run build:node` lalu `NODE_ENV=production npm start`.
 
-Konfigurasi Firebase client dibaca dari environment variable `VITE_FIREBASE_*` dengan fallback ke `firebase-applet-config.json`. Salin [`.env.example`](.env.example) menjadi `.env` untuk konfigurasi lokal, lalu isi hanya nilai yang diperlukan. File `.env` tidak boleh dimasukkan ke repository.
+### Menyiapkan lingkungan baru
 
-```env
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=siberaga.web.id
-VITE_FIREBASE_PROJECT_ID=...
-VITE_FIREBASE_STORAGE_BUCKET=...
-VITE_FIREBASE_MESSAGING_SENDER_ID=...
-VITE_FIREBASE_APP_ID=...
-VITE_FIREBASE_MEASUREMENT_ID=...
-VITE_FIREBASE_FIRESTORE_DATABASE_ID=(default)
+1. Terapkan migrasi dalam `supabase/migrations/` pada database baru. Jangan terapkan ulang pada database yang sudah dimigrasikan.
+2. Buat kunci acak yang kuat. Simpan kuncinya sebagai secret `STORE_KEY` di Worker. Simpan digest SHA-256 heksadesimal dari nilai persis tanpa baris baru sebagai secret `WORKER_KEY_SHA256` di Supabase. Jangan menaruh kedua nilai tersebut di Git atau variabel Vite.
+3. Deploy fungsi dengan `supabase functions deploy siberaga-store --no-verify-jwt` setelah menautkan proyek tujuan. Fungsi memeriksa kunci Worker sendiri. Kunci service role tetap berada di Supabase.
+4. Periksa nama Worker dan `SUPABASE_URL` di `wrangler.jsonc`, proyek Firebase di `firebase-applet-config.json`, dan domain Firebase Auth di `edge/worker.ts`. Tambahkan hostname yang dipakai ke Authorized domains untuk login Google.
+5. Periksa konfigurasi dan tes sebelum merilis.
 
-AI_PROVIDER=vertex
-GOOGLE_CLOUD_PROJECT=...
-GOOGLE_CLOUD_LOCATION=...
-GEMINI_MODEL=...
-PORT=3000
-```
-
-Backend Firebase dan Vertex AI memakai Application Default Credentials. Credential server tidak disimpan di `.env.example` maupun repository.
-
-Script pemeriksaan yang tersedia:
-
-```bash
-npm run lint
+```sh
 npm run typecheck
-npm test
+npm test -- --maxWorkers=2
 npm run build
+npx wrangler@4.177.0 deploy --dry-run
+npx wrangler@4.177.0 deploy
 ```
 
-Untuk mencoba hasil build production secara lokal:
+Periksa `/api/health`, katalog, login, profil, dan progres setelah rilis. Konfigurasi ini menggunakan alamat Workers tanpa mengubah DNS domain utama.
 
-```bash
-npm start
-```
+### Data lama
 
-`npm start` dijalankan setelah `npm run build` menghasilkan `dist/server.cjs`.
-
-## Deployment
-
-Build production dibuat dengan Vite untuk frontend dan esbuild untuk backend. Hasilnya dijalankan melalui `node dist/server.cjs`, lalu Express melayani SPA dan API pada port runtime. Target production yang didukung project adalah Cloud Run dengan service account runtime dan environment variable backend yang sesuai.
-
-Seed bukan bagian dari proses deployment normal. Rules dan indexes Firebase dikelola terpisah sesuai konfigurasi `firebase.json`.
-
-## Pengujian
-
-Project menyediakan pemeriksaan berikut:
-
-- `npm run lint` dan `npm run typecheck`, keduanya menjalankan pemeriksaan TypeScript tanpa emit.
-- `npm test` untuk test Vitest pada frontend, backend, service, data katalog, dan validator.
-- `npm run build` untuk memeriksa build frontend dan bundle server.
-- Pemeriksaan manual responsive pada tampilan desktop dan mobile.
-
-README tidak mencantumkan jumlah test yang tetap karena jumlahnya dapat berubah saat repository dikembangkan.
-
-## Catatan Keamanan
-
-- Login dan sesi memakai Firebase Authentication.
-- Endpoint yang dilindungi memverifikasi Firebase ID token; endpoint admin juga memeriksa custom claim `admin: true`.
-- Progress, XP, kuis, simulasi, badge, dan sertifikat diproses melalui backend.
-- Firestore rules dan Storage rules membatasi akses langsung dari client.
-- Avatar dibatasi menurut pemilik, jenis file, dan ukuran melalui validasi aplikasi serta Storage rules.
-- Request AI melewati backend, validasi, penyaringan input sensitif, dan pemeriksaan output.
-- Credential server, private key, token, dan file `.env` tidak boleh disimpan di repository.
-
-Tidak ada aplikasi yang dapat dianggap 100% aman. Konfigurasi production, IAM, Authorized domains, rules, logging, dan dependency tetap perlu ditinjau sebelum setiap rilis.
-
-## Keterbatasan
-
-- Aplikasi memerlukan koneksi ke layanan Firebase dan provider AI yang telah dikonfigurasi.
-- Quota AI saat ini disimpan di memory proses sehingga tidak dibagi antar-instance dan akan kembali awal saat instance restart.
-- Konfigurasi Firebase Hosting, pemetaan custom domain, revision, dan traffic Cloud Run tidak tersimpan pada  project ini.
-- Isi katalog source sudah memiliki test integritas, tetapi kondisi resource production tetap perlu diverifikasi terpisah sebelum rilis.
+Skrip ekspor Firestore digunakan sekali dengan endpoint impor sementara yang sekarang dinonaktifkan. Jangan ulangi impor atau menjalankan seed saat deployment. Skrip Firebase lama dan dokumentasi lomba mengacu pada sistem sebelum migrasi. Perubahan baru di Supabase tidak disinkronkan kembali ke Firestore. Sebelum memulihkan sistem lama, rekonsiliasi perubahan data terlebih dahulu.
 
 ## Dokumentasi Lomba
 

@@ -168,7 +168,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ currentUser, onOnboardin
                 </li>
                 <li className="flex items-center space-x-2">
                   <span className="w-5 h-5 bg-pastel-mint border-2 border-brand-border rounded-full flex items-center justify-center text-[10px] text-brand-text font-bold">3</span>
-                  <span>Membentuk rekomendasi Course Path yang dipersonalisasi AI.</span>
+                  <span>Menentukan jalur belajar yang sesuai dengan kebutuhanmu.</span>
                 </li>
               </ul>
             </div>
@@ -415,7 +415,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ currentUser, onOnboardin
                     <NeoBadge bgColor="bg-pastel-mint">Rekomendasi Utama</NeoBadge>
                   </div>
                   <p className="text-xs text-brand-muted font-semibold leading-relaxed">
-                    Berdasarkan skenario pemula Anda, AI kami menyarankan Anda untuk memulai dari dasar keamanan, menguasai cara mengamankan password, lalu menghadapi simulasi phishing!
+                    Sebagai pemula, Anda bisa memulai dari dasar keamanan, menguasai cara mengamankan password, lalu menghadapi simulasi phishing!
                   </p>
                 </div>
               </div>

@@ -1,3 +1,4 @@
+import { useGoogleAvailability } from "../lib/useGoogleAvailability";
 import React, { useState } from "react";
 import { UserPlus, Mail, Lock as LockIcon, User as UserIcon, ShieldAlert, CheckCircle, ArrowLeft, Sparkles } from "lucide-react";
 import { NeoButton } from "./NeoButton";
@@ -10,6 +11,7 @@ interface RegisterProps {
 
 export const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
   const [name, setName] = useState("");
+  const googleAvailable = useGoogleAvailability();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -248,7 +250,7 @@ export const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
           </NeoButton>
         </form>
 
-        {/* Divider */}
+        {googleAvailable ? <>
         <div className="relative flex items-center justify-center my-3">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t-2 border-brand-border"></div>
@@ -270,6 +272,8 @@ export const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
           <Sparkles className="w-4 h-4 fill-brand-text" />
           <span>{isGoogleSubmitting ? "Menghubungkan..." : "Daftar cepat dengan Google"}</span>
         </NeoButton>
+
+        </> : <p className="mt-4 text-center text-sm font-semibold">Login Google belum tersedia di alamat ini. Gunakan email dan kata sandi.</p>}
 
         {/* Toggle To Login */}
         <p className="text-center text-xs text-brand-muted font-semibold mt-3">

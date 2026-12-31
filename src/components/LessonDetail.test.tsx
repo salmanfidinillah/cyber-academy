@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+vi.mock("../features", () => ({ AI_ENABLED: true }));
 import {
   cleanup,
   fireEvent,

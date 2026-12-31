@@ -37,6 +37,8 @@ describe("LandingPage", () => {
 
   it("renders the hero and all important landing sections", () => {
     render(<LandingPage onNavigate={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: /Mulai Obrolan dengan AI Tutor/ })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Sertifikat Belajar" })).toBeTruthy();
 
     expect(screen.getByRole("heading", { level: 1, name: /Belajar Cybersecurity/i })).toBeTruthy();
     expect(screen.getByRole("heading", { name: /Cara Menyenangkan Menguasai Pertahanan Digital/i })).toBeTruthy();
@@ -48,7 +50,7 @@ describe("LandingPage", () => {
     const onNavigate = vi.fn();
     render(<LandingPage onNavigate={onNavigate} />);
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Mulai Belajar dengan Google/i })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /Mulai Belajar Gratis/i })[0]);
     expect(onNavigate).toHaveBeenCalledWith("/register");
 
     fireEvent.click(screen.getAllByRole("button", { name: /Coba Sekarang/i })[0]);
